@@ -17,7 +17,10 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-Your response here...
+I consider the core principles of **encapsulation** to be the **modularity** and **data hiding**:
+
+- Modularity allows us to bundle data and methods into a single unit. Making it easier to keep related data together.
+- Data hiding refers to the ability to restrict access to certain information inside your program that is better to keep private, in order to maintain consistency and predictability.
 
 ---
 
@@ -39,8 +42,10 @@ First, define what a **closure** is in your own words and then explain how this 
 
 ### Response 2
 
-Your response here...
+A **closure** is composed of an **outer function** and an **inner function**. The inner function can access its **outer scope** even after the outside function has stopped executing, this provides a great mechanism for data hiding and encapsulation.
 
+In the code snippet shown above we can see how the **callback function** `num) => num * multiplier` is the inner function, and `multiplyNumsBy` is our outer function. On the last line of code we can see that the number **5** is being passed in as our `multiplier` **argument**, our callback is able to access the `multiplier`, even after the outer function is finalized, because the `multiplier` argument exists on the outer scope of the **callback function**.
+ 
 ---
 
 ## Question 3
@@ -65,7 +70,7 @@ const betty = makeAnimal('betty', 'cat', 'meow');
 betty.makeNoise(); // undefined the undefined says meow
 
 const bugs = makeAnimal('bugs', 'bunny', 'whatsup doc');
-bugs.makeNoise(); // undefined the undefined says meow says whatsup doc
+bugs.makeNoise(); // undefined the undefined says whatsup doc
 ```
 
 First, define the `this` keyword.
@@ -76,4 +81,14 @@ Finally, update the code snippet above to fix it.
 
 ### Response 3
 
-Your response here...
+The `this` keyword, when being part of a method invoking an object, it refers to the object that is invoking the method.
+
+The `makeNoise` method shown in the code above, doesn't work because of the way **arrow functions* work, when the `this` keyword is used inside an arrow function, it refers to the parent scope of the arrow function, and since objects don't have their own scope, it refers to the global object instead. So turning this into a shorthand method declaration should fix it.
+
+My fixed version would look like this: 
+
+```js
+makeNoise(){
+      console.log(`${this.name} the ${this.species} says ${sound}`)
+    }
+```
